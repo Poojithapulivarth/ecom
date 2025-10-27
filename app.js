@@ -48,7 +48,7 @@ console.log("📘 Swagger Docs available at: http://localhost:5000/api-docs");
 
 
 app.use("/api/auth", authRoute);
-app.use("/api/users", verifyToken, userRoute);
+app.use("/api/users", userRoute);
 app.use("/api/orders", verifyToken, orderRoute);
 app.use("/api/products", verifyToken, productRoute);
 
