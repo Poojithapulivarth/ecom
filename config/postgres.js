@@ -16,9 +16,9 @@ const sequelize = new Sequelize(
 (async () => {
   try {
     await sequelize.authenticate();
-    console.log("✅ Connected to PostgreSQL (existing ecom DB)");
+    console.log("Connected to PostgreSQL (existing ecom DB)");
   } catch (error) {
-    console.error("❌ PostgreSQL connection error:", error.message);
+    console.error("PostgreSQL connection error:", error.message);
   }
 })();
 

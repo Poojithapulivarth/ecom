@@ -6,7 +6,7 @@ const mongoose = require("mongoose");
 // Load all Mongoose models manually
 require("../models/product");
 
-describe("🧠 Database & Auth Tests", () => {
+describe("Database & Auth Tests", () => {
   beforeAll(async () => {
     // ✅ Connect to both databases
     await sequelize.authenticate();
@@ -18,23 +18,23 @@ describe("🧠 Database & Auth Tests", () => {
     const sequelizeModels = Object.keys(sequelize.models);
     const mongooseModels = mongoose.modelNames();
 
-    console.log("🧠 Loaded Models:", [
+    console.log("Loaded Models:", [
       "sequelize",
       "Sequelize",
       ...sequelizeModels,
       ...mongooseModels,
     ]);
-    console.log("🔍 User Model Exists?", !!sequelize.models.User);
-    console.log("🔍 Product Model Exists?", mongooseModels.includes("Product"));
+    console.log("User Model Exists?", !!sequelize.models.User);
+    console.log("Product Model Exists?", mongooseModels.includes("Product"));
   });
 
-  test("✅ Should load databases successfully", async () => {
+  test("Should load databases successfully", async () => {
     expect(sequelize).toBeDefined();
     expect(mongoose.connection.readyState).toBe(1);
   });
 });
 
-describe("🔐 Authentication API Integration Tests", () => {
+describe("Authentication API Integration Tests", () => {
   let token; // store token globally
 
   beforeAll(async () => {
@@ -58,7 +58,7 @@ describe("🔐 Authentication API Integration Tests", () => {
     await sequelize.close();
   });
 
-  test("✅ Register new user", async () => {
+  test("Register new user", async () => {
     const res = await request(app)
       .post("/api/auth/register")
       .send({
@@ -71,7 +71,7 @@ describe("🔐 Authentication API Integration Tests", () => {
     expect(res.body.user).toHaveProperty("id");
   });
 
-  test("✅ Login existing user and get token", async () => {
+  test("Login existing user and get token", async () => {
     const res = await request(app)
       .post("/api/auth/login")
       .send({
@@ -84,7 +84,7 @@ describe("🔐 Authentication API Integration Tests", () => {
     token = res.body.token;
   });
 
-  test("🚫 Access admin dashboard with non-admin user", async () => {
+  test("Access admin dashboard with non-admin user", async () => {
     const res = await request(app)
       .get("/api/admin/dashboard")
       .set("Authorization", `Bearer ${token}`);
@@ -93,7 +93,7 @@ describe("🔐 Authentication API Integration Tests", () => {
     expect(res.body.error).toBe("Access denied: Admins only");
   });
 
-  test("✅ Access admin dashboard with admin token", async () => {
+  test("Access admin dashboard with admin token", async () => {
     const res = await request(app)
       .post("/api/auth/login")
       .send({

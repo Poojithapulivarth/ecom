@@ -18,10 +18,10 @@ afterAll(async () => {
   await sequelize.close();
 });
 
-describe("👤 User API Integration Tests", () => {
+describe("User API Integration Tests", () => {
   let userId;
 
-  test("✅ Create a new user", async () => {
+  test("Create a new user", async () => {
     const res = await request(app)
       .post("/api/users")
       .set("Authorization", `Bearer ${token}`)
@@ -35,7 +35,7 @@ describe("👤 User API Integration Tests", () => {
     userId = res.body.id;
   });
 
-  test("✅ Get all users", async () => {
+  test("Get all users", async () => {
     const res = await request(app)
       .get("/api/users")
       .set("Authorization", `Bearer ${token}`);
@@ -43,7 +43,7 @@ describe("👤 User API Integration Tests", () => {
     expect(Array.isArray(res.body)).toBe(true);
   });
 
-  test("✅ Get user by ID", async () => {
+  test("Get user by ID", async () => {
     const res = await request(app)
       .get(`/api/users/${userId}`)
       .set("Authorization", `Bearer ${token}`);
@@ -51,7 +51,7 @@ describe("👤 User API Integration Tests", () => {
     expect(res.body).toHaveProperty("email");
   });
 
-  test("✅ Update user", async () => {
+  test("Update user", async () => {
     const res = await request(app)
       .put(`/api/users/${userId}`)
       .set("Authorization", `Bearer ${token}`)
@@ -59,7 +59,7 @@ describe("👤 User API Integration Tests", () => {
     expect(res.statusCode).toBe(200);
   });
 
-  test("✅ Delete user", async () => {
+  test("Delete user", async () => {
     const res = await request(app)
       .delete(`/api/users/${userId}`)
       .set("Authorization", `Bearer ${token}`);

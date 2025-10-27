@@ -2,7 +2,7 @@ const request = require("supertest");
 const app = require("../app");
 const mongoose = require("mongoose");
 
-describe("🧪 Product API Tests", () => {
+describe("Product API Tests", () => {
   let token;
   let createdProductId;
 
@@ -22,7 +22,7 @@ describe("🧪 Product API Tests", () => {
     await mongoose.connection.close();
   });
 
-  test("✅ Create product", async () => {
+  test("Create product", async () => {
     const res = await request(app)
       .post("/api/products")
       .set("Authorization", `Bearer ${token}`)
@@ -38,7 +38,7 @@ describe("🧪 Product API Tests", () => {
     createdProductId = res.body._id;
   });
 
-  test("✅ Get all products", async () => {
+  test("Get all products", async () => {
     const res = await request(app)
       .get("/api/products")
       .set("Authorization", `Bearer ${token}`);
@@ -47,7 +47,7 @@ describe("🧪 Product API Tests", () => {
     expect(Array.isArray(res.body)).toBe(true);
   });
 
-  test("✅ Get product by ID", async () => {
+  test("Get product by ID", async () => {
     const res = await request(app)
       .get(`/api/products/${createdProductId}`)
       .set("Authorization", `Bearer ${token}`);
@@ -56,7 +56,7 @@ describe("🧪 Product API Tests", () => {
     expect(res.body).toHaveProperty("_id", createdProductId);
   });
 
-  test("✅ Update product", async () => {
+  test("Update product", async () => {
     const res = await request(app)
       .put(`/api/products/${createdProductId}`)
       .set("Authorization", `Bearer ${token}`)
@@ -66,7 +66,7 @@ describe("🧪 Product API Tests", () => {
     expect(res.body.price).toBe(1300);
   });
 
-  test("✅ Delete product", async () => {
+  test("Delete product", async () => {
     const res = await request(app)
       .delete(`/api/products/${createdProductId}`)
       .set("Authorization", `Bearer ${token}`);

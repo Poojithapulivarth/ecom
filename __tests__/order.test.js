@@ -17,10 +17,10 @@ afterAll(async () => {
   await sequelize.close();
 });
 
-describe("📦 Order API Integration Tests", () => {
+describe("Order API Integration Tests", () => {
   let orderId;
 
-  test("✅ Create new order", async () => {
+  test("Create new order", async () => {
     const res = await request(app)
       .post("/api/orders")
       .set("Authorization", `Bearer ${token}`)
@@ -32,21 +32,21 @@ describe("📦 Order API Integration Tests", () => {
     orderId = res.body.id;
   });
 
-  test("✅ Get all orders", async () => {
+  test("Get all orders", async () => {
     const res = await request(app)
       .get("/api/orders")
       .set("Authorization", `Bearer ${token}`);
     expect(res.statusCode).toBe(200);
   });
 
-  test("✅ Get order by ID", async () => {
+  test("Get order by ID", async () => {
     const res = await request(app)
       .get(`/api/orders/${orderId}`)
       .set("Authorization", `Bearer ${token}`);
     expect(res.statusCode).toBe(200);
   });
 
-  test("✅ Update order", async () => {
+  test("Update order", async () => {
     const res = await request(app)
       .put(`/api/orders/${orderId}`)
       .set("Authorization", `Bearer ${token}`)
@@ -54,7 +54,7 @@ describe("📦 Order API Integration Tests", () => {
     expect(res.statusCode).toBe(200);
   });
 
-  test("✅ Delete order", async () => {
+  test("Delete order", async () => {
     const res = await request(app)
       .delete(`/api/orders/${orderId}`)
       .set("Authorization", `Bearer ${token}`);
